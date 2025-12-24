@@ -10,7 +10,7 @@ const AppLayout: React.FunctionComponent<IAppLayoutProps> = ({ children }) => {
   return (
     <div className=" min-h-screen flex flex-col">
       <Header />
-      <main className=" flex-1">{children}</main>
+      <div className=" flex-1 bg-background">{children}</div>
       <Footer />
     </div>
   );

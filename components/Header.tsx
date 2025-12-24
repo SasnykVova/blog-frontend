@@ -6,9 +6,10 @@ import React, { useState } from "react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { getInitials } from "@/utils/getInitials";
+import { Typography } from "./ui/Typography";
 
 const Header: React.FunctionComponent = () => {
-  const [isAuthenticated] = useState(true);
+  const [isAuthenticated] = useState(false);
 
   const user = {
     fullName: "Volodymyr Sasnyk",
@@ -16,7 +17,7 @@ const Header: React.FunctionComponent = () => {
   };
 
   return (
-    <div className=" bg-white border-b border-(--color-border) sticky top-0 left-0 z-50 p-4">
+    <div className=" bg-white border-b border-(--color-border) sticky top-0 left-0 z-50 p-2">
       <div className=" custom-container">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-4">
@@ -24,7 +25,13 @@ const Header: React.FunctionComponent = () => {
               color="var(--color-primary)"
               className="w-8 h-8 text-var(--color-primary)"
             />
-            <h2 className=" hidden sm:inline whitespace-nowrap">Tech Blog</h2>
+            <Typography
+              as="h2"
+              variant="h3"
+              className=" hidden sm:inline whitespace-nowrap"
+            >
+              Tech Blog
+            </Typography>
           </Link>
 
           <nav className="flex items-center gap-4">
