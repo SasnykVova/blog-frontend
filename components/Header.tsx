@@ -9,7 +9,7 @@ import { getInitials } from "@/utils/getInitials";
 import { Typography } from "./ui/Typography";
 
 const Header: React.FunctionComponent = () => {
-  const [isAuthenticated] = useState(false);
+  const [isAuthenticated] = useState(true);
 
   const user = {
     fullName: "Volodymyr Sasnyk",
@@ -37,7 +37,7 @@ const Header: React.FunctionComponent = () => {
           <nav className="flex items-center gap-4">
             {isAuthenticated ? (
               <>
-                <Link href="/create-post">
+                <Link href="/create-article">
                   <Button size="sm">
                     <PenSquare className="w-4 h-4" />
                     <span className="hidden sm:block">Create an artical</span>

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import React from "react";
 
-interface IBreadcrumbData {
+export interface IBreadcrumbData {
   label: string;
   href: string;
 }
