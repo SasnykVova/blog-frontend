@@ -12,7 +12,7 @@ import { IBreadcrumbData } from "../../[id]/components/ArticalBreadcrumbs";
 const CreateArticleBreadcrumbs: React.FunctionComponent = () => {
   const breadcrumbData: IBreadcrumbData[] = [
     { label: "Home", href: "/" },
-    { label: "Create Artical", href: "/" },
+    { label: "Create Article", href: "/" },
   ];
 
   return (

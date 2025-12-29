@@ -2,24 +2,23 @@
 
 import { BookOpen, LogOut, PenSquare } from "lucide-react";
 import Link from "next/link";
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { getInitials } from "@/utils/getInitials";
 import { Typography } from "./ui/Typography";
+import { useAuthStore } from "@/state/authStore";
 
 const Header: React.FunctionComponent = () => {
-  const [isAuthenticated] = useState(true);
+  const { token, user, isHydrated, logout } = useAuthStore();
 
-  const user = {
-    fullName: "Volodymyr Sasnyk",
-    avatar: "",
-  };
+  console.log(token);
+  console.log(user);
 
   return (
     <div className=" bg-white border-b border-(--color-border) sticky top-0 left-0 z-50 p-2">
       <div className=" custom-container">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between min-h-11">
           <Link href="/" className="flex items-center gap-4">
             <BookOpen
               color="var(--color-primary)"
@@ -35,7 +34,7 @@ const Header: React.FunctionComponent = () => {
           </Link>
 
           <nav className="flex items-center gap-4">
-            {isAuthenticated ? (
+            {!isHydrated ? null : token && user ? (
               <>
                 <Link href="/create-article">
                   <Button size="sm">
@@ -46,7 +45,7 @@ const Header: React.FunctionComponent = () => {
                 <div className="flex items-center gap-2">
                   <Avatar>
                     <AvatarImage
-                      src={user?.avatar}
+                      src={user?.avatarUrl}
                       alt={user?.fullName || "User"}
                     />
                     <AvatarFallback>
@@ -55,7 +54,7 @@ const Header: React.FunctionComponent = () => {
                   </Avatar>
                   <span className="hidden md:inline">{user?.fullName}</span>
                 </div>
-                <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" onClick={logout}>
                   <LogOut className="w-4 h-4" />
                 </Button>
               </>

@@ -11,68 +11,68 @@ import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
+import { IArticle } from "../../types/article.interface";
+import { formatDate } from "@/utils/formatDate";
 
-const ArticalContent: React.FunctionComponent = () => {
-  const artical = {
-    title: "Next JS is about something feature",
-    imageUrl: "",
-    tags: ["React", "Next"],
-    user: {
-      fullName: "John Doe",
-      avataUrl: "",
-    },
-    date: "23 December 2025",
-    viewsCount: 11,
-    coments: ["12", "12"],
-    text: "## Hello\nThis is **markdown**\n ### React\n Some text",
-  };
+interface IArticalContentProps {
+  article: IArticle;
+}
 
+const ArticalContent: React.FunctionComponent<IArticalContentProps> = ({
+  article,
+}) => {
   const fallback = "/images/fallback-img.png";
+
+  console.log(article);
 
   return (
     <Card className="mb-8">
       <div className=" relative w-full aspect-video">
         <Image
-          src={artical.imageUrl || fallback}
+          src={article.imageUrl || fallback}
           fill
           alt="Artical thumbnail"
         />
       </div>
       <div className="p-4 lg:p-8">
         <div className="flex gap-4 mb-5">
-          {artical.tags.map((tag) => (
+          {article.tags.map((tag) => (
             <Tag key={tag}>{tag}</Tag>
           ))}
         </div>
         <Typography as="h1" variant="h1" className="mb-5">
-          {artical.title}
+          {article.title}
         </Typography>
         <div className="flex gap-2 justify-between items-center">
           <div className=" flex gap-2">
             <Avatar>
               <AvatarImage
-                src={artical.user.fullName}
-                alt={artical.user.fullName || "User"}
+                src={article.user.fullName}
+                alt={article.user.fullName || "User"}
               />
               <AvatarFallback>
-                {getInitials(artical.user.fullName)}
+                {getInitials(article.user.fullName || "User")}
               </AvatarFallback>
             </Avatar>
             <div>
               <Typography variant="subtitle">
-                {artical.user.fullName}
+                {article.user.fullName}
               </Typography>
-              <Typography variant="caption">{artical.date}</Typography>
+              <Typography variant="caption">
+                {formatDate(article.createdAt)}
+              </Typography>
             </div>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <Eye className="w-4 h-4" />
-              <span className="text-xs">{artical.viewsCount}</span>
+              <span className="text-xs">{article.viewsCount}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <MessageCircle className="w-4 h-4" />
-              <span className="text-xs">{artical.coments.length}</span>
+              <span className="text-xs">
+                {!article?.comments ? 0 : article?.comments?.length}
+              </span>
             </div>
           </div>
         </div>
@@ -83,7 +83,7 @@ const ArticalContent: React.FunctionComponent = () => {
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeHighlight]}
           >
-            {artical.text}
+            {article.text}
           </ReactMarkdown>
         </article>
       </div>

@@ -7,16 +7,23 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import React from "react";
+import { IArticle } from "../../types/article.interface";
 
 export interface IBreadcrumbData {
   label: string;
   href: string;
 }
 
-const ArticalBreadcrumbs: React.FunctionComponent = () => {
+interface IArticalBreadcrumbsProps {
+  article: IArticle;
+}
+
+const ArticalBreadcrumbs: React.FunctionComponent<IArticalBreadcrumbsProps> = ({
+  article,
+}) => {
   const breadcrumbData: IBreadcrumbData[] = [
     { label: "Home", href: "/" },
-    { label: "Artical title", href: "/" },
+    { label: article.title, href: "/" },
   ];
 
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -19,10 +19,12 @@ import {
   TRegistrationSchema,
 } from "../validations/registrationSchema";
 import { Spinner } from "@/components/ui/spinner";
+import { useRegister } from "@/api/auth/register";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export function RegistrationForm() {
-  const [loading] = useState(false);
-
+  const router = useRouter();
   const form = useForm<TRegistrationSchema>({
     resolver: zodResolver(registrationSchema),
     defaultValues: {
@@ -33,10 +35,31 @@ export function RegistrationForm() {
     },
   });
 
+  const {
+    mutate: regiter,
+    isPending,
+    isSuccess,
+    isError,
+    error,
+  } = useRegister();
+
   const onSubmit = (formData: TRegistrationSchema) => {
-    console.log(formData);
-    form.reset();
+    const { confirmPassword: _, ...newUser } = formData;
+    regiter(newUser);
   };
+
+  useEffect(() => {
+    if (isError) {
+      toast.error(error.message);
+    }
+  }, [isError, error]);
+
+  useEffect(() => {
+    if (isSuccess) {
+      router.push("/");
+      form.reset();
+    }
+  }, [isSuccess, router, form]);
 
   return (
     <Form {...form}>
@@ -94,8 +117,8 @@ export function RegistrationForm() {
           )}
         />
 
-        <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? (
+        <Button type="submit" className="w-full" disabled={isPending}>
+          {isPending ? (
             <>
               <Spinner />
               Loading...

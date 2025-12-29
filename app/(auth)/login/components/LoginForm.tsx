@@ -15,12 +15,16 @@ import {
   TLoginFormSchema,
 } from "../validations/loginFormSchema";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Spinner } from "@/components/ui/spinner";
+import { useLogin } from "@/api/auth/login";
+import { useEffect } from "react";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export default function LoginForm() {
-  const [loading] = useState(false);
+  const { mutate: login, isPending, isSuccess, isError, error } = useLogin();
+  const router = useRouter();
 
   const form = useForm<TLoginFormSchema>({
     resolver: zodResolver(loginFormSchema),
@@ -31,9 +35,23 @@ export default function LoginForm() {
   });
 
   const onSubmit = (formData: TLoginFormSchema) => {
-    console.log(formData);
-    form.reset();
+    login(formData);
   };
+
+  console.log(isError, `Error message: ${error?.message}`);
+
+  useEffect(() => {
+    if (isError && error) {
+      toast.error(error.message);
+    }
+  }, [isError, error]);
+
+  useEffect(() => {
+    if (isSuccess) {
+      router.push("/");
+      form.reset();
+    }
+  }, [isSuccess, router, form]);
 
   return (
     <Form {...form}>
@@ -65,8 +83,8 @@ export default function LoginForm() {
           )}
         />
 
-        <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? (
+        <Button type="submit" className="w-full" disabled={isPending}>
+          {isPending ? (
             <>
               <Spinner />
               Loading...

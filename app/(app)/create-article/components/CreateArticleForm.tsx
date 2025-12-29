@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Typography } from "@/components/ui/Typography";
 import { zodResolver } from "@hookform/resolvers/zod";
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import {
   createArticleFormSchema,
@@ -21,9 +21,20 @@ import {
 import { MarkdownEditor } from "./MarkdownEditor";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { useCreateArticle } from "@/api/artical/createArticle";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 const CreateArticleForm: React.FunctionComponent = () => {
-  const [loading] = useState(false);
+  const router = useRouter();
+
+  const {
+    mutate: createArticle,
+    isPending,
+    isSuccess,
+    isError,
+    error,
+  } = useCreateArticle();
 
   const form = useForm<TCreateArticleForm>({
     resolver: zodResolver(createArticleFormSchema),
@@ -36,9 +47,23 @@ const CreateArticleForm: React.FunctionComponent = () => {
   });
 
   const onSubmit = (formData: TCreateArticleForm) => {
-    console.log("Create article form data", formData);
-    form.reset();
+    createArticle(formData);
   };
+
+  useEffect(() => {
+    if (isSuccess) {
+      form.reset();
+      router.push("/");
+      toast.success("Article created successfully!");
+    }
+  }, [router, isSuccess, form]);
+
+  useEffect(() => {
+    if (isError && error) {
+      toast.error(error.message);
+    }
+  }, [isError, error]);
+
   return (
     <Card className="p-4 lg:p-8">
       <Typography as="h1" variant="h2" className="mb-5">
@@ -113,13 +138,13 @@ const CreateArticleForm: React.FunctionComponent = () => {
             <Button
               type="button"
               variant="secondary"
-              disabled={loading}
+              disabled={isPending}
               onClick={() => form.reset()}
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={loading}>
-              {loading ? (
+            <Button type="submit" disabled={isPending}>
+              {isPending ? (
                 <>
                   <Spinner /> Loading...
                 </>

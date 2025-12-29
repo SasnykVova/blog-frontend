@@ -12,11 +12,16 @@ import { Typography } from "@/components/ui/Typography";
 import { MessageSquareText } from "lucide-react";
 import Link from "next/link";
 import LeaveComentForm from "./LeaveComentForm";
+import { IArticle } from "../../types/article.interface";
 
-const ArticalComments: React.FunctionComponent = () => {
+interface IArticalCommentsProps {
+  article: IArticle;
+}
+
+const ArticalComments: React.FunctionComponent<IArticalCommentsProps> = ({
+  article,
+}) => {
   const isAuth = true;
-
-  const comments = [];
 
   return (
     <Card className="p-4 lg:p-8">
@@ -38,7 +43,7 @@ const ArticalComments: React.FunctionComponent = () => {
         )}
       </div>
       <div className="p-4">
-        {comments.length === 0 && (
+        {article.comments && article.comments.length === 0 && (
           <Empty>
             <EmptyHeader>
               <EmptyMedia variant="icon">
