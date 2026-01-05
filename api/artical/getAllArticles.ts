@@ -1,12 +1,15 @@
 import { IArticle } from "@/app/(app)/types/article.interface";
 import { axiosInstance } from "@/lib/axios/axiosInstance";
+import { TArticleSort } from "@/state/articleSortFilterStore";
 import { IApiError } from "@/types/interfaces/general/api";
 import { useQuery } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
 
-export const getAllArticles = async (): Promise<IArticle[]> => {
+export const getAllArticles = async (
+  sort?: TArticleSort
+): Promise<IArticle[]> => {
   try {
-    const response = await axiosInstance.get("/posts");
+    const response = await axiosInstance.get(`/posts?sort=${sort}`);
 
     const data = response.data;
 
@@ -26,9 +29,9 @@ export const getAllArticles = async (): Promise<IArticle[]> => {
   }
 };
 
-export const useGetAllArticles = () => {
+export const useGetAllArticles = (sort?: TArticleSort) => {
   return useQuery({
-    queryKey: ["getAllArticles"],
-    queryFn: getAllArticles,
+    queryKey: ["getAllArticles", sort],
+    queryFn: () => getAllArticles(sort),
   });
 };

@@ -12,11 +12,8 @@ import { useAuthStore } from "@/state/authStore";
 const Header: React.FunctionComponent = () => {
   const { token, user, isHydrated, logout } = useAuthStore();
 
-  console.log(token);
-  console.log(user);
-
   return (
-    <div className=" bg-white border-b border-(--color-border) sticky top-0 left-0 z-50 p-2">
+    <div className=" bg-white border-b border-(--color-border) fixed w-screen top-0 left-0 z-50 p-2">
       <div className=" custom-container">
         <div className="flex items-center justify-between min-h-11">
           <Link href="/" className="flex items-center gap-4">

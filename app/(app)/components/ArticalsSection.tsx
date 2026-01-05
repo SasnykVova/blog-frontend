@@ -24,20 +24,21 @@ import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/state/authStore";
 import ConfirmDeleteArticleDialog from "./ConfirmDeleteArticleDialog";
 import { useGetAllArticles } from "@/api/artical/getAllArticles";
+import { useArticleSortFilterStore } from "@/state/articleSortFilterStore";
 
 const ArticalsSection: React.FunctionComponent = () => {
-  const { data: articles, isLoading, isError, error } = useGetAllArticles();
-
-  const { user: currentUser } = useAuthStore();
-
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedArticleId, setSelectedArticleId] = useState<string>("");
+
+  const { sort } = useArticleSortFilterStore();
+  const { data: articles, isLoading, isError, error } = useGetAllArticles(sort);
+  const { user: currentUser } = useAuthStore();
+
+  console.log(articles);
 
   const onOpenChange = () => {
     setIsOpen((prev) => !prev);
   };
-
-  console.log(articles);
 
   useEffect(() => {
     if (isError && error) {
@@ -72,7 +73,7 @@ const ArticalsSection: React.FunctionComponent = () => {
         selectedArticleId={selectedArticleId}
         setSelectedArticleId={setSelectedArticleId}
       />
-      <div className=" grid grid-cols-4 gap-6">
+      <div className=" grid grid-cols-3 gap-10">
         {articles &&
           articles.map(
             ({
@@ -86,6 +87,7 @@ const ArticalsSection: React.FunctionComponent = () => {
               tags,
             }) => {
               const isAuthor = currentUser?._id === user._id;
+              console.log("image url", imageUrl);
 
               return (
                 <Card
@@ -117,14 +119,28 @@ const ArticalsSection: React.FunctionComponent = () => {
                       </Button>
                     </div>
                   )}
-                  <div className=" relative w-full aspect-video">
-                    <Image
-                      src={imageUrl || fallbackImage}
-                      fill
-                      alt="Articals image"
-                      className="overflow-hidden"
-                    />
-                  </div>
+                  <Link
+                    href={`/${_id}`}
+                    className="relative w-full aspect-video overflow-hidden group"
+                  >
+                    {imageUrl ? (
+                      <Image
+                        src={imageUrl}
+                        fill
+                        alt="Articals image"
+                        className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-120"
+                        loading="eager"
+                      />
+                    ) : (
+                      <Image
+                        src={fallbackImage}
+                        fill
+                        alt="Articals image"
+                        className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-120"
+                        loading="eager"
+                      />
+                    )}
+                  </Link>
                   <div className=" p-4">
                     <div className=" flex gap-1 mb-4 flex-wrap">
                       {tags.length > 0 &&

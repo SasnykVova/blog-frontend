@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Send } from "lucide-react";
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import {
   leaveComentFormSchema,
@@ -18,9 +18,20 @@ import {
 } from "../validations/leaveComentFormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Spinner } from "@/components/ui/spinner";
+import { useCreateComment } from "@/api/comments/createComment";
+import { useParams } from "next/navigation";
+import { toast } from "sonner";
 
 const LeaveComentForm: React.FunctionComponent = () => {
-  const isLoading = false;
+  const { id } = useParams<{ id: string }>();
+
+  const {
+    mutate: createComment,
+    isPending,
+    isSuccess,
+    isError,
+    error,
+  } = useCreateComment();
 
   const form = useForm<TLeaveComentFormSchema>({
     resolver: zodResolver(leaveComentFormSchema),
@@ -30,9 +41,25 @@ const LeaveComentForm: React.FunctionComponent = () => {
   });
 
   const onSubmit = (formData: TLeaveComentFormSchema) => {
-    console.log(formData);
-    form.reset();
+    const newComment = {
+      postId: id,
+      parentId: null,
+      content: formData.text,
+    };
+    createComment(newComment);
   };
+
+  useEffect(() => {
+    if (isSuccess) {
+      form.reset();
+    }
+  }, [isSuccess, form]);
+
+  useEffect(() => {
+    if (isError && error) {
+      toast.error(error.message);
+    }
+  }, [isError, error]);
 
   return (
     <Form {...form}>
@@ -52,9 +79,9 @@ const LeaveComentForm: React.FunctionComponent = () => {
               <Button
                 size="icon"
                 className=" absolute right-2 bottom-2 rounded-2xl"
-                disabled={!form.formState.isValid || isLoading}
+                disabled={!form.formState.isValid || isPending}
               >
-                {isLoading ? <Spinner /> : <Send />}
+                {isPending ? <Spinner /> : <Send />}
               </Button>
 
               <FormMessage />

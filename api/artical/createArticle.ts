@@ -7,14 +7,47 @@ interface ICreateArticleRequestData {
   title: string;
   text: string;
   tags: string;
+  image: File | null;
 }
+
+const uploadArtcileImage = async (image: File | null) => {
+  if (!image) throw new Error("No image provided");
+
+  const formData = new FormData();
+  formData.append("image", image);
+
+  try {
+    const response = await axiosInstance.post("/uploads", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return response.data.url;
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      const axiosError = error as AxiosError<IApiError>;
+
+      if (axiosError.response) {
+        throw new Error(axiosError.response.data.message);
+      }
+
+      throw new Error("No response from server");
+    }
+
+    throw new Error("Upload image failed");
+  }
+};
 
 export const createArticle = async (formData: ICreateArticleRequestData) => {
   try {
+    const imageUrl = await uploadArtcileImage(formData.image);
+
     const requestData = {
       title: formData.title,
       text: formData.text,
       tags: formData.tags.split(","),
+      imageUrl,
     };
 
     const response = await axiosInstance.post("/posts", requestData);

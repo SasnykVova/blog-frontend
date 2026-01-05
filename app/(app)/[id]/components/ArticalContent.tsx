@@ -23,16 +23,24 @@ const ArticalContent: React.FunctionComponent<IArticalContentProps> = ({
 }) => {
   const fallback = "/images/fallback-img.png";
 
-  console.log(article);
-
   return (
-    <Card className="mb-8">
-      <div className=" relative w-full aspect-video">
-        <Image
-          src={article.imageUrl || fallback}
-          fill
-          alt="Artical thumbnail"
-        />
+    <Card className="mb-8 rounded-xl overflow-hidden">
+      <div className=" relative w-full aspect-video overflow-hidden group">
+        {article.imageUrl ? (
+          <Image
+            src={article.imageUrl}
+            fill
+            alt="Artical thumbnail"
+            className=" object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+          />
+        ) : (
+          <Image
+            src={fallback}
+            fill
+            alt="Artical thumbnail"
+            className=" object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+          />
+        )}
       </div>
       <div className="p-4 lg:p-8">
         <div className="flex gap-4 mb-5">

@@ -13,20 +13,29 @@ import { MessageSquareText } from "lucide-react";
 import Link from "next/link";
 import LeaveComentForm from "./LeaveComentForm";
 import { IArticle } from "../../types/article.interface";
+import { useGetCommetsByPostId } from "@/api/comments/getCommetsByPostId";
+import { useParams } from "next/navigation";
+import { SecondarySpinner } from "@/components/ui/spinner";
+import Comment from "./Comment";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface IArticalCommentsProps {
   article: IArticle;
 }
 
-const ArticalComments: React.FunctionComponent<IArticalCommentsProps> = ({
-  article,
-}) => {
+const ArticalComments: React.FunctionComponent<
+  IArticalCommentsProps
+> = ({}) => {
   const isAuth = true;
+
+  const { id } = useParams<{ id: string }>();
+
+  const { data, isLoading } = useGetCommetsByPostId(id);
 
   return (
     <Card className="p-4 lg:p-8">
       <Typography as="h3" variant="h3" className="mb-5">
-        Comments (0)
+        Comments ({isLoading ? <Skeleton /> : !data ? 0 : data.totalCount})
       </Typography>
       <div className="mb-5">
         {!isAuth ? (
@@ -43,7 +52,15 @@ const ArticalComments: React.FunctionComponent<IArticalCommentsProps> = ({
         )}
       </div>
       <div className="p-4">
-        {article.comments && article.comments.length === 0 && (
+        {isLoading ? (
+          <div className=" flex justify-center items-center h-full">
+            <SecondarySpinner className=" size-8" />
+          </div>
+        ) : !data || data?.comments.length > 0 ? (
+          data?.comments.map((comment) => (
+            <Comment key={comment._id} comment={comment} />
+          ))
+        ) : (
           <Empty>
             <EmptyHeader>
               <EmptyMedia variant="icon">
