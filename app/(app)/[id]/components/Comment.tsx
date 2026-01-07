@@ -84,10 +84,6 @@ const Comment: React.FunctionComponent<ICommentProps> = ({ comment }) => {
               {getInitials(comment.authorId.fullName)}
             </AvatarFallback>
           </Avatar>
-          {/* Vertical line for replies */}
-          {/* {!isReply && comment.replies.length > 0 && showReplies && (
-            <div className="absolute left-1/2 top-12 bottom-0 w-0.5 bg-indigo-200 -translate-x-1/2" />
-          )} */}
         </div>
 
         {/* Comment content */}

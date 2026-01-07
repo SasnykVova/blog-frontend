@@ -8,7 +8,9 @@ interface ITagProps {
 
 const Tag: React.FunctionComponent<ITagProps> = ({ children, className }) => {
   return (
-    <div className={cn("px-2 rounded-sm bg-(--tag)", className)}>
+    <div
+      className={cn("px-2 rounded-sm bg-(--tag) whitespace-nowrap", className)}
+    >
       # {children}
     </div>
   );

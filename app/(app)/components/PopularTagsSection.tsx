@@ -1,33 +1,65 @@
+"use client";
+
 import { Card } from "@/components/ui/card";
 import { Typography } from "@/components/ui/Typography";
 import React from "react";
 import PopularSingleTag from "./PopularSingleTag";
-
-export interface IPopularTag {
-  _id: string;
-  label: string;
-  articleQuantity: number;
-}
+import { useGetPopularTags } from "@/api/artical/getPopularTags";
+import { Alert, AlertTitle } from "@/components/ui/alert";
+import { AlertCircleIcon } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const PopularTagsSection: React.FunctionComponent = () => {
-  const popularTagsMocked: IPopularTag[] = [
-    { label: "React", _id: "react", articleQuantity: 25 },
-    { label: "Next.js", _id: "nextjs", articleQuantity: 18 },
-    { label: "TypeScript", _id: "typescript", articleQuantity: 30 },
-    { label: "JavaScript", _id: "javascript", articleQuantity: 42 },
-    { label: "CSS", _id: "css", articleQuantity: 15 },
-    { label: "Tailwind", _id: "tailwind", articleQuantity: 1 },
+  const tagsSkeletonData = [
+    { width: "92" },
+    { width: "110" },
+    { width: "126" },
+    { width: "85" },
   ];
+
+  const SKELETON_COUNT = 7;
+
+  const { data: tags, isLoading, isError, error } = useGetPopularTags();
+
+  const renderContent = () => {
+    if (isError) {
+      return (
+        <Alert variant="destructive" className="p-5.5">
+          <AlertCircleIcon />
+          <AlertTitle>{error.message}</AlertTitle>
+        </Alert>
+      );
+    }
+
+    if (tags?.length === 0) {
+      return <div>No articles with any tags</div>;
+    }
+
+    return (
+      <div className="flex gap-4 flex-wrap">
+        {isLoading
+          ? Array.from({ length: SKELETON_COUNT }).map((_, i) => {
+              const width = tagsSkeletonData[i % tagsSkeletonData.length].width;
+
+              return (
+                <Skeleton
+                  key={i}
+                  className="h-6 rounded-sm"
+                  style={{ width: `${width}px` }}
+                />
+              );
+            })
+          : tags?.map((tag) => <PopularSingleTag key={tag._id} tag={tag} />)}
+      </div>
+    );
+  };
+
   return (
-    <Card className=" p-5 mb-8">
+    <Card className=" p-5">
       <Typography as="h2" variant="h3" className="mb-5">
         Popular tags
       </Typography>
-      <div>
-        {popularTagsMocked.map((tag) => (
-          <PopularSingleTag key={tag._id} tag={tag} />
-        ))}
-      </div>
+      {renderContent()}
     </Card>
   );
 };

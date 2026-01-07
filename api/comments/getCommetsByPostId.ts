@@ -3,7 +3,7 @@ import { IApiError } from "@/types/interfaces/general/api";
 import { useQuery } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
 
-interface IGetCommetsByPostIdRequestData {
+export interface IGetCommetsByPostIdRequestData {
   _id: string;
   postId: string;
   authorId: {

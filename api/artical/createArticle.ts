@@ -10,7 +10,7 @@ interface ICreateArticleRequestData {
   image: File | null;
 }
 
-const uploadArtcileImage = async (image: File | null) => {
+export const uploadArtcileImage = async (image: File | null) => {
   if (!image) throw new Error("No image provided");
 
   const formData = new FormData();
@@ -46,7 +46,10 @@ export const createArticle = async (formData: ICreateArticleRequestData) => {
     const requestData = {
       title: formData.title,
       text: formData.text,
-      tags: formData.tags.split(","),
+      tags: formData.tags
+        .split(",")
+        .map((t) => t.trim().toLowerCase())
+        .filter(Boolean),
       imageUrl,
     };
 
