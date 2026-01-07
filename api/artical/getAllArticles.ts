@@ -5,11 +5,22 @@ import { IApiError } from "@/types/interfaces/general/api";
 import { useQuery } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
 
+interface IGetAllArticlesRes {
+  items: IArticle[];
+  totalCount: number;
+  totalPages: number;
+  currentPage: number;
+}
+
 export const getAllArticles = async (
-  sort?: TArticleSort
-): Promise<IArticle[]> => {
+  sort?: TArticleSort,
+  limit?: number,
+  page?: number
+): Promise<IGetAllArticlesRes> => {
   try {
-    const response = await axiosInstance.get(`/posts?sort=${sort}`);
+    const response = await axiosInstance.get(
+      `/posts?sort=${sort}&limit=${limit}&page=${page}`
+    );
 
     const data = response.data;
 
@@ -29,9 +40,13 @@ export const getAllArticles = async (
   }
 };
 
-export const useGetAllArticles = (sort?: TArticleSort) => {
+export const useGetAllArticles = (
+  sort?: TArticleSort,
+  limit?: number,
+  page?: number
+) => {
   return useQuery({
-    queryKey: ["getAllArticles", sort],
-    queryFn: () => getAllArticles(sort),
+    queryKey: ["getAllArticles", sort, limit, page],
+    queryFn: () => getAllArticles(sort, limit, page),
   });
 };
