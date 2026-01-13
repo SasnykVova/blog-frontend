@@ -70,6 +70,8 @@ const Comment: React.FunctionComponent<ICommentProps> = ({ comment }) => {
     }
   }, [isError, error]);
 
+  console.log(comment);
+
   return (
     <div className={`${!isReply ? "mb-6" : ""}`}>
       <div className="flex gap-4">
@@ -77,8 +79,8 @@ const Comment: React.FunctionComponent<ICommentProps> = ({ comment }) => {
         <div className="shrink-0 relative">
           <Avatar>
             <AvatarImage
-              src={comment.authorId.fullName}
-              alt={comment.authorId.fullName || "User"}
+              src={comment.authorId?.avatarUrl}
+              alt={comment.authorId?.fullName || "User"}
             />
             <AvatarFallback>
               {getInitials(comment.authorId.fullName)}
@@ -221,7 +223,7 @@ const Comment: React.FunctionComponent<ICommentProps> = ({ comment }) => {
               <div className="shrink-0">
                 <Avatar>
                   <AvatarImage
-                    src={comment.authorId.fullName}
+                    src={comment.authorId?.avatarUrl}
                     alt={comment.authorId.fullName || "User"}
                   />
                   <AvatarFallback>

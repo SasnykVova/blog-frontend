@@ -49,7 +49,10 @@ const RecentComments: React.FunctionComponent = () => {
             <React.Fragment key={_id}>
               <div key={_id} className=" flex gap-2">
                 <Avatar>
-                  <AvatarImage src={""} alt={authorId.fullName || "User"} />
+                  <AvatarImage
+                    src={authorId.avatarUrl}
+                    alt={authorId.avatarUrl || "User"}
+                  />
                   <AvatarFallback>
                     {getInitials(authorId.fullName)}
                   </AvatarFallback>

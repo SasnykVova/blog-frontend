@@ -104,7 +104,10 @@ const ArticleCard: React.FunctionComponent<IArticleCardProps> = ({
         <div className="flex gap-2 justify-between">
           <div className=" flex gap-2">
             <Avatar>
-              <AvatarImage src={user.fullName} alt={user?.fullName || "User"} />
+              <AvatarImage
+                src={user.avatarUrl}
+                alt={user?.fullName || "User"}
+              />
               <AvatarFallback>{getInitials(user.fullName)}</AvatarFallback>
             </Avatar>
             <div>

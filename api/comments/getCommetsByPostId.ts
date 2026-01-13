@@ -9,6 +9,7 @@ export interface IGetCommetsByPostIdRequestData {
   authorId: {
     _id: string;
     fullName: string;
+    avatarUrl: string;
   };
   parentId: string | null;
   content: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, LogOut, PenSquare } from "lucide-react";
+import { BookOpen, LogOut, PenSquare, UserRound } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import { Button } from "./ui/button";
@@ -8,6 +8,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { getInitials } from "@/utils/getInitials";
 import { Typography } from "./ui/Typography";
 import { useAuthStore } from "@/state/authStore";
+import {
+  DropdownMenu,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
+import { DropdownMenuContent } from "@radix-ui/react-dropdown-menu";
 
 const Header: React.FunctionComponent = () => {
   const { token, user, isHydrated, logout } = useAuthStore();
@@ -39,18 +47,49 @@ const Header: React.FunctionComponent = () => {
                     <span className="hidden sm:block">Create an artical</span>
                   </Button>
                 </Link>
-                <div className="flex items-center gap-2">
-                  <Avatar>
-                    <AvatarImage
-                      src={user?.avatarUrl}
-                      alt={user?.fullName || "User"}
-                    />
-                    <AvatarFallback>
-                      {getInitials(user.fullName)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="hidden md:inline">{user?.fullName}</span>
-                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    asChild
+                    className="cursor-pointer hover:text-primary"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Avatar>
+                        <AvatarImage
+                          src={user?.avatarUrl}
+                          alt={user?.fullName || "User"}
+                        />
+                        <AvatarFallback>
+                          {getInitials(user.fullName)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className="hidden md:inline">{user?.fullName}</span>
+                    </div>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    className="bg-white w-56 py-1 border border-muted rounded-sm"
+                    align="start"
+                  >
+                    <DropdownMenuGroup className="mx-1">
+                      <Link href="/profile">
+                        <DropdownMenuItem className="cursor-pointer">
+                          <UserRound />
+                          Profile
+                        </DropdownMenuItem>
+                      </Link>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup className="mx-1">
+                      <DropdownMenuItem
+                        className="cursor-pointer"
+                        onClick={logout}
+                      >
+                        <LogOut className="w-4 h-4" />
+                        Log out
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
                 <Button variant="ghost" size="sm" onClick={logout}>
                   <LogOut className="w-4 h-4" />
                 </Button>

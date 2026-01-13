@@ -55,7 +55,7 @@ const ArticalContent: React.FunctionComponent<IArticalContentProps> = ({
           <div className=" flex gap-2">
             <Avatar>
               <AvatarImage
-                src={article.user.fullName}
+                src={article.user.avatarUrl}
                 alt={article.user.fullName || "User"}
               />
               <AvatarFallback>
