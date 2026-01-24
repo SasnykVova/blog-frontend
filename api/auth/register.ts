@@ -18,6 +18,7 @@ export const register = async (formData: IRegisterRequest) => {
     console.log(data);
 
     const userData = {
+      _id: data._id,
       fullName: data.fullName,
       email: data.email,
       avatarUrl: data?.avatarUrl ?? "",

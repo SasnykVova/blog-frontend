@@ -1,5 +1,5 @@
 import { Typography } from "@/components/ui/Typography";
-import React from "react";
+import React, { Suspense } from "react";
 import ArticalSwitcherSection from "./ArticalSwitcherSection";
 import ArticalsSection from "./ArticalsSection";
 
@@ -10,7 +10,9 @@ const Main: React.FunctionComponent = () => {
         Latest publications
       </Typography>
       <ArticalSwitcherSection />
-      <ArticalsSection />
+      <Suspense fallback={null}>
+        <ArticalsSection />
+      </Suspense>
     </main>
   );
 };
