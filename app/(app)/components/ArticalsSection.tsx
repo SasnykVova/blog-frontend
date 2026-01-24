@@ -78,8 +78,6 @@ const ArticalsSection: React.FunctionComponent = () => {
 
   const visiblePages = getPages(page, totalPages);
 
-  console.log(totalPages);
-
   return (
     <>
       <ConfirmDeleteArticleDialog

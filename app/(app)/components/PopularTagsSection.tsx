@@ -31,7 +31,7 @@ const PopularTagsSection: React.FunctionComponent = () => {
       );
     }
 
-    if (!!tags && tags.length === 0) {
+    if (!tags || tags.length === 0) {
       return <div>No articles with any tags</div>;
     }
 
@@ -49,7 +49,7 @@ const PopularTagsSection: React.FunctionComponent = () => {
                 />
               );
             })
-          : tags?.map((tag) => <PopularSingleTag key={tag._id} tag={tag} />)}
+          : tags.map((tag) => <PopularSingleTag key={tag._id} tag={tag} />)}
       </div>
     );
   };
