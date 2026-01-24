@@ -19,7 +19,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { MarkdownEditor } from "@/app/(app)/create-article/components/MarkdownEditor";
-import { useUpadetArticle } from "@/api/artical/updateArticle";
+import { useUpadetArticle } from "@/services/api/artical/updateArticle";
 import { IArticle } from "@/app/(app)/types/article.interface";
 import Image from "next/image";
 import { Replace, Trash2, Upload } from "lucide-react";
@@ -208,8 +208,8 @@ const EditArticleForm: React.FunctionComponent<IEditArticleFormProps> = ({
                           articleImage
                             ? "border-(--color-primary) bg-indigo-50"
                             : error
-                            ? "border-red-500 bg-red-50"
-                            : "border-(--color-border) hover:border-(--color-primary) hover:bg-gray-50"
+                              ? "border-red-500 bg-red-50"
+                              : "border-(--color-border) hover:border-(--color-primary) hover:bg-gray-50"
                         }`}
                       >
                         <div className="flex flex-col items-center gap-3">

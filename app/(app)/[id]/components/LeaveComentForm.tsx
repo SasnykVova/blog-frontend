@@ -18,7 +18,7 @@ import {
 } from "../validations/leaveComentFormSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Spinner } from "@/components/ui/spinner";
-import { useCreateComment } from "@/api/comments/createComment";
+import { useCreateComment } from "@/services/api/comments/createComment";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 

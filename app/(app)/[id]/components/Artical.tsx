@@ -5,7 +5,7 @@ import ArticalBreadcrumbs from "./ArticalBreadcrumbs";
 import ArticalContent from "./ArticalContent";
 import ArticalComments from "./ArticalComments";
 import { useParams } from "next/navigation";
-import { useGetOne } from "@/api/artical/getOne";
+import { useGetOne } from "@/services/api/artical/getOne";
 import { SecondarySpinner } from "@/components/ui/spinner";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { AlertCircleIcon } from "lucide-react";

@@ -27,7 +27,7 @@ import Image from "next/image";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthStore } from "@/state/authStore";
 import { urlToFile } from "@/utils/urlToFile";
-import { useUpdateUser } from "@/api/user/updateUser";
+import { useUpdateUser } from "@/services/api/user/updateUser";
 import { toast } from "sonner";
 
 const EditProfileForm: React.FunctionComponent = () => {
@@ -179,8 +179,8 @@ const EditProfileForm: React.FunctionComponent = () => {
                             avatar
                               ? "border-(--color-primary) bg-indigo-50"
                               : error
-                              ? "border-red-500 bg-red-50"
-                              : "border-(--color-border) hover:border-(--color-primary) hover:bg-gray-50"
+                                ? "border-red-500 bg-red-50"
+                                : "border-(--color-border) hover:border-(--color-primary) hover:bg-gray-50"
                           }`}
                         >
                           <div className="flex flex-col items-center gap-3">

@@ -1,4 +1,4 @@
-import { useDeleteArticle } from "@/api/artical/deleteArticle";
+import { useDeleteArticle } from "@/services/api/artical/deleteArticle";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 
 import ConfirmDeleteArticleDialog from "./ConfirmDeleteArticleDialog";
-import { useGetAllArticles } from "@/api/artical/getAllArticles";
+import { useGetAllArticles } from "@/services/api/artical/getAllArticles";
 import { useArticleSortFilterStore } from "@/state/articleSortFilterStore";
 import ArticleCard from "./ArticleCard";
 import { getPages } from "@/utils/getPages";
@@ -33,7 +33,7 @@ const ArticalsSection: React.FunctionComponent = () => {
       params.set("page", String(p));
       router.push(`?${params.toString()}`, { scroll: false });
     },
-    [searchParams, router]
+    [searchParams, router],
   );
 
   const { data, isLoading, isError, error } = useGetAllArticles(sort, 12, page);

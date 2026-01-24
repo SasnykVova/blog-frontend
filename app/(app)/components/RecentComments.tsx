@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetRecentComments } from "@/api/comments/getRecentComments";
+import { useGetRecentComments } from "@/services/api/comments/getRecentComments";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";

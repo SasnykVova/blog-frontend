@@ -21,7 +21,7 @@ import {
 import { MarkdownEditor } from "./MarkdownEditor";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { useCreateArticle } from "@/api/artical/createArticle";
+import { useCreateArticle } from "@/services/api/artical/createArticle";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Replace, Trash2, Upload } from "lucide-react";
@@ -169,8 +169,8 @@ const CreateArticleForm: React.FunctionComponent = () => {
                           articleImage
                             ? "border-(--color-primary) bg-indigo-50"
                             : error
-                            ? "border-red-500 bg-red-50"
-                            : "border-(--color-border) hover:border-(--color-primary) hover:bg-gray-50"
+                              ? "border-red-500 bg-red-50"
+                              : "border-(--color-border) hover:border-(--color-primary) hover:bg-gray-50"
                         }`}
                       >
                         <div className="flex flex-col items-center gap-3">

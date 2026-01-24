@@ -1,5 +1,5 @@
-import { useCreateComment } from "@/api/comments/createComment";
-import { ICommentWithReplies } from "@/api/comments/getCommetsByPostId";
+import { useCreateComment } from "@/services/api/comments/createComment";
+import { ICommentWithReplies } from "@/services/api/comments/getCommetsByPostId";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -142,8 +142,8 @@ const Comment: React.FunctionComponent<ICommentProps> = ({ comment }) => {
                       {comment.replies.length === 1
                         ? "відповідь"
                         : comment.replies.length < 5
-                        ? "відповіді"
-                        : "відповідей"}
+                          ? "відповіді"
+                          : "відповідей"}
                     </>
                   )}
                 </Button>

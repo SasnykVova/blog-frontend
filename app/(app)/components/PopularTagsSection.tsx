@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Typography } from "@/components/ui/Typography";
 import React from "react";
 import PopularSingleTag from "./PopularSingleTag";
-import { useGetPopularTags } from "@/api/artical/getPopularTags";
+import { useGetPopularTags } from "@/services/api/artical/getPopularTags";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { AlertCircleIcon } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";

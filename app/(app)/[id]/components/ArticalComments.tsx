@@ -13,7 +13,7 @@ import { MessageSquareText } from "lucide-react";
 import Link from "next/link";
 import LeaveComentForm from "./LeaveComentForm";
 import { IArticle } from "../../types/article.interface";
-import { useGetCommetsByPostId } from "@/api/comments/getCommetsByPostId";
+import { useGetCommetsByPostId } from "@/services/api/comments/getCommetsByPostId";
 import { useParams } from "next/navigation";
 import { SecondarySpinner } from "@/components/ui/spinner";
 import Comment from "./Comment";

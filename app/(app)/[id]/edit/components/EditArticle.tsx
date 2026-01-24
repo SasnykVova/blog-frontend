@@ -5,7 +5,7 @@ import EditArticleBreadcrumbs from "./EditArticleBreadcrumbs";
 import EditArticleForm from "./EditArticleForm";
 import { useAuthStore } from "@/state/authStore";
 import { useParams, useRouter } from "next/navigation";
-import { useGetOne } from "@/api/artical/getOne";
+import { useGetOne } from "@/services/api/artical/getOne";
 import { SecondarySpinner } from "@/components/ui/spinner";
 
 const EditArticle: React.FunctionComponent = () => {

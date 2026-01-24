@@ -19,7 +19,7 @@ import {
   TRegistrationSchema,
 } from "../validations/registrationSchema";
 import { Spinner } from "@/components/ui/spinner";
-import { useRegister } from "@/api/auth/register";
+import { useRegister } from "@/services/api/auth/register";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
