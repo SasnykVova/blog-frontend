@@ -70,7 +70,7 @@ const ArticalsSection: React.FunctionComponent = () => {
     );
   }
 
-  if (!data) {
+  if (!Array.isArray(data) || data.length === 0) {
     return <div>No articles data</div>;
   }
 

@@ -38,9 +38,11 @@ const RecentComments: React.FunctionComponent = () => {
         </Alert>
       );
     }
-    if (!recentComments || recentComments.length === 0) {
+    if (!Array.isArray(recentComments) || recentComments.length === 0) {
       return <div>No comments...</div>;
     }
+
+    console.log(recentComments);
 
     return (
       <div>
