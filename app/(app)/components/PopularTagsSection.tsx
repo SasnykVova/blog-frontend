@@ -31,7 +31,7 @@ const PopularTagsSection: React.FunctionComponent = () => {
       );
     }
 
-    if (!tags || tags.length === 0) {
+    if (!Array.isArray(tags) || tags.length === 0) {
       return <div>No articles with any tags</div>;
     }
 
