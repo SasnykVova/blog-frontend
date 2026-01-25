@@ -5,7 +5,7 @@ import ArticalsSection from "./ArticalsSection";
 
 const Main: React.FunctionComponent = () => {
   return (
-    <main className=" flex-1 px-4">
+    <main className=" flex-1">
       <Typography as="h1" variant="h2" className=" mb-5">
         Latest publications
       </Typography>

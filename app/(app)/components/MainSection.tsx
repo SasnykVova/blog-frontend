@@ -4,7 +4,7 @@ import Aside from "./Aside";
 
 const MainSection: React.FunctionComponent = () => {
   return (
-    <div className="custom-container py-8 flex gap-5">
+    <div className="custom-container flex flex-col gap-12 xl:flex-row">
       <Main />
       <Aside />
     </div>
