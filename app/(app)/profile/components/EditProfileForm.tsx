@@ -9,7 +9,7 @@ import {
   UserIcon,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import {
   editProfileFormSchema,
   TEditProfileSchema,
@@ -30,12 +30,16 @@ import { urlToFile } from "@/utils/urlToFile";
 import { useUpdateUser } from "@/services/api/user/updateUser";
 import { toast } from "sonner";
 
+type InitialFile = File & { _isInitial?: boolean };
+
 const EditProfileForm: React.FunctionComponent = () => {
   const [preview, setPreview] = useState<string>("");
 
   const avatarRef = useRef<HTMLInputElement | null>(null);
 
   const { user } = useAuthStore();
+
+  console.log(user);
 
   const {
     mutate: updateUser,
@@ -58,7 +62,10 @@ const EditProfileForm: React.FunctionComponent = () => {
     },
   });
 
-  const avatar = form.watch("avatar");
+  const avatar = useWatch({
+    control: form.control,
+    name: "avatar",
+  });
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null;
@@ -67,7 +74,10 @@ const EditProfileForm: React.FunctionComponent = () => {
       URL.revokeObjectURL(preview);
     }
 
-    form.setValue("avatar", file, { shouldDirty: true });
+    form.setValue("avatar", file, {
+      shouldDirty: true,
+      shouldTouch: true,
+    });
 
     if (file) {
       setPreview(URL.createObjectURL(file));
@@ -91,32 +101,36 @@ const EditProfileForm: React.FunctionComponent = () => {
 
   useEffect(() => {
     if (!user) return;
-
     let isMounted = true;
 
-    form.reset({
-      fullName: user.fullName ?? "",
-      email: user.email ?? "",
-      avatar: null,
-    });
+    const initForm = async () => {
+      let downloadedImage: InitialFile | null = null;
 
-    const loadAvatar = async () => {
-      if (!user.avatarUrl?.trim()) return;
+      if (user.avatarUrl?.trim()) {
+        try {
+          const file = (await urlToFile(user.avatarUrl)) as InitialFile;
 
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (!baseUrl) return;
+          if (file && isMounted) {
+            file._isInitial = true;
+            downloadedImage = file;
 
-      const link = `${baseUrl}${user.avatarUrl}`;
-      const downloadedImage = await urlToFile(link);
+            setPreview(URL.createObjectURL(downloadedImage));
+          }
+        } catch (e) {
+          console.error("Failed to load avatar", e);
+        }
+      }
 
-      if (!isMounted || !downloadedImage) return;
-
-      setPreview(URL.createObjectURL(downloadedImage));
-      form.setValue("avatar", downloadedImage);
+      if (isMounted) {
+        form.reset({
+          fullName: user.fullName ?? "",
+          email: user.email ?? "",
+          avatar: downloadedImage,
+        });
+      }
     };
 
-    loadAvatar();
-
+    initForm();
     return () => {
       isMounted = false;
     };
@@ -286,7 +300,7 @@ const EditProfileForm: React.FunctionComponent = () => {
         {/* Account Info */}
         <div className="pt-6 border-t border-(--color-border)">
           <p className="text-sm text-(--color-text-secondary)">
-            Дата реєстрації:{" "}
+            {/* Дата реєстрації:{" "} */}
             {/* {new Date(user.createdAt).toLocaleDateString("uk-UA", {
             day: "numeric",
             month: "long",

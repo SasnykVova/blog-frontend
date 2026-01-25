@@ -23,7 +23,7 @@ import { useUpadetArticle } from "@/services/api/artical/updateArticle";
 import { IArticle } from "@/app/(app)/types/article.interface";
 import Image from "next/image";
 import { Replace, Trash2, Upload } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import {
   createArticleFormSchema,
   TCreateArticleForm,
@@ -61,8 +61,10 @@ const EditArticleForm: React.FunctionComponent<IEditArticleFormProps> = ({
     },
   });
 
-  const articleImage = form.watch("image");
-  console.log(articleImage);
+  const articleImage = useWatch({
+    control: form.control,
+    name: "image",
+  });
 
   const onSubmit = (formData: TCreateArticleForm) => {
     const updatePost = {
@@ -108,23 +110,24 @@ const EditArticleForm: React.FunctionComponent<IEditArticleFormProps> = ({
   useEffect(() => {
     let isMounted = true;
 
-    if (!article?.imageUrl) return;
-
     const initForm = async () => {
-      const link = process.env.NEXT_PUBLIC_API_URL + article.imageUrl;
-      const downloadedImage = await urlToFile(link);
-      if (downloadedImage) {
-        setPreview(URL.createObjectURL(downloadedImage));
+      if (article) {
+        form.reset({
+          title: article.title,
+          text: article.text,
+          tags: article.tags.join(","),
+        });
       }
-      if (!isMounted) return;
 
-      form.setValue("image", downloadedImage);
-      form.reset({
-        title: article.title,
-        text: article.text,
-        tags: article.tags.join(","),
-      });
-      form.setValue("image", downloadedImage);
+      if (article?.imageUrl) {
+        const link = article.imageUrl;
+        const downloadedImage = await urlToFile(link);
+
+        if (downloadedImage && isMounted) {
+          setPreview(URL.createObjectURL(downloadedImage));
+          form.setValue("image", downloadedImage);
+        }
+      }
     };
 
     initForm();
