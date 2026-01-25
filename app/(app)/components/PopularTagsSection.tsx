@@ -21,6 +21,8 @@ const PopularTagsSection: React.FunctionComponent = () => {
 
   const { data: tags, isLoading, isError, error } = useGetPopularTags();
 
+  console.log(tags);
+
   const renderContent = () => {
     if (isError) {
       return (
@@ -31,7 +33,7 @@ const PopularTagsSection: React.FunctionComponent = () => {
       );
     }
 
-    if (!Array.isArray(tags) || tags.length === 0) {
+    if (!isLoading && (!tags || tags?.length === 0)) {
       return <div>No articles with any tags</div>;
     }
 
@@ -49,7 +51,7 @@ const PopularTagsSection: React.FunctionComponent = () => {
                 />
               );
             })
-          : tags.map((tag) => <PopularSingleTag key={tag._id} tag={tag} />)}
+          : tags?.map((tag) => <PopularSingleTag key={tag._id} tag={tag} />)}
       </div>
     );
   };

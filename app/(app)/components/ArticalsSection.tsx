@@ -38,6 +38,8 @@ const ArticalsSection: React.FunctionComponent = () => {
 
   const { data, isLoading, isError, error } = useGetAllArticles(sort, 12, page);
 
+  console.log(data);
+
   const onOpenChange = () => {
     setIsOpen((prev) => !prev);
   };
@@ -70,7 +72,7 @@ const ArticalsSection: React.FunctionComponent = () => {
     );
   }
 
-  if (!Array.isArray(data) || data.length === 0) {
+  if (!data || data.items.length === 0) {
     return <div>No articles data</div>;
   }
 

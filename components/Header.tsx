@@ -16,9 +16,16 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { DropdownMenuContent } from "@radix-ui/react-dropdown-menu";
+import { useRouter } from "next/navigation";
 
 const Header: React.FunctionComponent = () => {
   const { token, user, isHydrated, logout } = useAuthStore();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.replace("/");
+  };
 
   return (
     <div className=" bg-white border-b border-(--color-border) fixed w-screen top-0 left-0 z-50 p-2">
@@ -81,7 +88,7 @@ const Header: React.FunctionComponent = () => {
                     <DropdownMenuGroup className="mx-1">
                       <DropdownMenuItem
                         className="cursor-pointer"
-                        onClick={logout}
+                        onClick={handleLogout}
                       >
                         <LogOut className="w-4 h-4" />
                         Log out
@@ -89,10 +96,6 @@ const Header: React.FunctionComponent = () => {
                     </DropdownMenuGroup>
                   </DropdownMenuContent>
                 </DropdownMenu>
-
-                <Button variant="ghost" size="sm" onClick={logout}>
-                  <LogOut className="w-4 h-4" />
-                </Button>
               </>
             ) : (
               <>

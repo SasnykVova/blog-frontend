@@ -15,11 +15,11 @@ interface IGetAllArticlesRes {
 export const getAllArticles = async (
   sort?: TArticleSort,
   limit?: number,
-  page?: number
+  page?: number,
 ): Promise<IGetAllArticlesRes> => {
   try {
     const response = await axiosInstance.get(
-      `/posts?sort=${sort}&limit=${limit}&page=${page}`
+      `/posts?sort=${sort}&limit=${limit}&page=${page}`,
     );
 
     const data = response.data;
@@ -43,7 +43,7 @@ export const getAllArticles = async (
 export const useGetAllArticles = (
   sort?: TArticleSort,
   limit?: number,
-  page?: number
+  page?: number,
 ) => {
   return useQuery({
     queryKey: ["getAllArticles", sort, limit, page],
