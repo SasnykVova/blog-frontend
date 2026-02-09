@@ -4,8 +4,6 @@ import React, { useCallback, useEffect, useState } from "react";
 
 import { AlertCircleIcon } from "lucide-react";
 
-import { SecondarySpinner } from "@/components/ui/spinner";
-
 import { toast } from "sonner";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 
@@ -16,6 +14,7 @@ import ArticleCard from "./ArticleCard";
 import { getPages } from "@/utils/getPages";
 import Paginator from "@/components/ui/Paginator";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const ArticalsSection: React.FunctionComponent = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -36,9 +35,7 @@ const ArticalsSection: React.FunctionComponent = () => {
     [searchParams, router],
   );
 
-  const { data, isLoading, isError, error } = useGetAllArticles(sort, 12, page);
-
-  console.log(data);
+  const { data, isError, isLoading, error } = useGetAllArticles(sort, 12, page);
 
   const onOpenChange = () => {
     setIsOpen((prev) => !prev);
@@ -55,30 +52,37 @@ const ArticalsSection: React.FunctionComponent = () => {
     }
   }, [isError, error]);
 
-  if (isLoading) {
-    return (
-      <div className=" flex justify-center items-center h-full">
-        <SecondarySpinner className=" size-8" />
-      </div>
-    );
-  }
+  const articleCardSkeletons = new Array(9)
+    .fill(null)
+    .map((_, i) => <Skeleton key={i} className=" h-[379.93px] rounded-xl" />);
 
-  if (isError) {
-    return (
-      <Alert variant="destructive" className="p-5.5">
-        <AlertCircleIcon />
-        <AlertTitle>{error.message}</AlertTitle>
-      </Alert>
-    );
-  }
+  const showArticleContent = () => {
+    if (isLoading) return articleCardSkeletons;
 
-  if (!data || data.items.length === 0) {
-    return <div>No articles data</div>;
-  }
+    if (isError) {
+      return (
+        <Alert variant="destructive" className="p-5.5">
+          <AlertCircleIcon />
+          <AlertTitle>{error.message}</AlertTitle>
+        </Alert>
+      );
+    }
 
-  const { items: articles, totalPages } = data;
+    if (!data?.items || data.items?.length === 0) {
+      return <div>No articles data</div>;
+    }
 
-  const visiblePages = getPages(page, totalPages);
+    return data.items.map((article) => (
+      <ArticleCard
+        key={article._id}
+        article={article}
+        onOpenChange={onOpenChange}
+        setSelectedArticleId={setSelectedArticleId}
+      />
+    ));
+  };
+
+  const visiblePages = getPages(page, data?.totalPages || 0);
 
   return (
     <>
@@ -89,20 +93,12 @@ const ArticalsSection: React.FunctionComponent = () => {
         setSelectedArticleId={setSelectedArticleId}
       />
       <div className=" grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-        {articles &&
-          articles.map((article) => (
-            <ArticleCard
-              key={article._id}
-              article={article}
-              onOpenChange={onOpenChange}
-              setSelectedArticleId={setSelectedArticleId}
-            />
-          ))}
+        {showArticleContent()}
       </div>
       <Paginator
         isLoading={isLoading}
         visiblePages={visiblePages}
-        totalPages={totalPages}
+        totalPages={data?.totalPages || 0}
         page={page}
         setPage={setPage}
       />

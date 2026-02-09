@@ -6,7 +6,8 @@ import EditArticleForm from "./EditArticleForm";
 import { useAuthStore } from "@/state/authStore";
 import { useParams, useRouter } from "next/navigation";
 import { useGetOne } from "@/services/api/artical/getOne";
-import { SecondarySpinner } from "@/components/ui/spinner";
+
+import ArticleLoading from "../../loading";
 
 const EditArticle: React.FunctionComponent = () => {
   const router = useRouter();
@@ -24,11 +25,7 @@ const EditArticle: React.FunctionComponent = () => {
   }, [isLoading, isHydrated, article, isAuthorized, router]);
 
   if (isLoading || !isHydrated || !isAuthorized) {
-    return (
-      <div className="flex justify-center items-center h-[calc(100vh-61px)]">
-        <SecondarySpinner className="size-8" />
-      </div>
-    );
+    return <ArticleLoading />;
   }
 
   return (

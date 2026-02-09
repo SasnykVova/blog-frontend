@@ -5,12 +5,12 @@ import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { SecondarySpinner } from "@/components/ui/spinner";
 import { Typography } from "@/components/ui/Typography";
 import { formatDate } from "@/utils/formatDate";
 import { getInitials } from "@/utils/getInitials";
 import { AlertCircleIcon } from "lucide-react";
 import React from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const RecentComments: React.FunctionComponent = () => {
   const {
@@ -20,15 +20,26 @@ const RecentComments: React.FunctionComponent = () => {
     error,
   } = useGetRecentComments();
 
+  const commentsSkeletons = new Array(4).fill(null).map((_, i) => (
+    <React.Fragment key={i}>
+      <div className="flex gap-2">
+        <Skeleton className="w-10 h-10 rounded-full" />
+        <div className="flex-1 flex flex-col gap-2">
+          <div className="flex gap-2 items-center">
+            <Skeleton className="w-25 h-5 rounded-sm" />
+            <Skeleton className="w-1 h-1 rounded-full" />
+            <Skeleton className="w-20 h-5 rounded-sm" />
+          </div>
+          <Skeleton className="w-full h-5 rounded-sm" />
+        </div>
+      </div>
+      <Separator className="last:hidden" />
+    </React.Fragment>
+  ));
+
   const contentSwitcher = () => {
     if (isLoading) {
-      return (
-        <div className="h-50">
-          <div className=" flex justify-center items-center h-full">
-            <SecondarySpinner className=" size-6" />
-          </div>
-        </div>
-      );
+      return <div className="flex flex-col gap-4">{commentsSkeletons}</div>;
     }
     if (isError) {
       return (
@@ -41,8 +52,6 @@ const RecentComments: React.FunctionComponent = () => {
     if (!Array.isArray(recentComments) || recentComments.length === 0) {
       return <div>No comments...</div>;
     }
-
-    console.log(recentComments);
 
     return (
       <div>

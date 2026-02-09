@@ -6,28 +6,28 @@ import ArticalContent from "./ArticalContent";
 import ArticalComments from "./ArticalComments";
 import { useParams } from "next/navigation";
 import { useGetOne } from "@/services/api/artical/getOne";
-import { SecondarySpinner } from "@/components/ui/spinner";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { AlertCircleIcon } from "lucide-react";
+import ArticleLoading from "../loading";
 
 const Artical: React.FunctionComponent = () => {
   const { id } = useParams<{ id: string }>();
 
-  const { data: article, isLoading, isError, error } = useGetOne(id);
+  const { data: article, isLoading, isError } = useGetOne(id);
 
   if (isLoading) {
     return (
-      <div className=" flex justify-center items-center pt-80">
-        <SecondarySpinner className=" size-8" />
+      <div className=" max-w-200 mx-auto mb-8">
+        <ArticleLoading />
       </div>
     );
   }
 
   if (isError || !article) {
     return (
-      <Alert variant="destructive" className="p-5.5 pt-10">
+      <Alert variant="destructive" className="p-5.5">
         <AlertCircleIcon />
-        <AlertTitle>{error?.message}</AlertTitle>
+        <AlertTitle>No article was found with the given ID.</AlertTitle>
       </Alert>
     );
   }
